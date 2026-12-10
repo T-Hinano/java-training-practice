@@ -1,0 +1,15 @@
+package org.example;
+
+public class User {
+  private String name;
+  private int age;
+
+  public User(String name, int age){
+    this.name = name;
+    this.age = age;
+  }
+
+  public void introduce() {
+    System.out.println("私は " + this.name + " です。" + this.age + " 歳です。");
+  }
+}
