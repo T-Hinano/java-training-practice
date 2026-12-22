@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>削除確認</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  </head>
+  <body class="p-3">
+    <h1>モーダル表示サンプル</h1>
+    <button type="button" class="btn btn-danger" id="openModalBtn">
+      削除
+    </button>
+
+    <p id="result" class="mt-3"></p>
+
+    <div class="modal fade" id="myModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">削除確認</h5>
+              <button type="button" class="btn-close"
+                      data-bs-dismiss="modal" aria-label="閉じる"></button>
+          </div>
+          <div class="modal-body">
+            本当に削除しますか？
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary"
+                    data-bs-dismiss="modal">キャンセル</button>
+            <button type="button" class="btn btn-danger" id="delete">削除する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const openBtn = document.querySelector("#openModalBtn");
+        const modalEl = document.querySelector("#myModal");
+        const deleteBtn = document.querySelector("#delete");
+        const result = document.querySelector("#result");
+        const modal = new bootstrap.Modal(modalEl);
+        deleteBtn.addEventListener("click", () => {
+          result.textContent = "削除しました";
+          modal.hide();
+        });
+        openBtn.addEventListener("click", () => {
+          modal.show();
+          result.textContent = "";
+        });
+      });
+    </script>
+  </body>
+</html>
